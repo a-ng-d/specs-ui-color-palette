@@ -1,6 +1,6 @@
 # Feature — Contrast audit of a page (Chrome Extension)
 
-- **Status**: Draft
+- **Status**: Accepted — no implementation yet (Chrome Extension)
 - **Package(s) concerned**: proposed `chrome-ui-color-palette` (not implemented yet), `engine-ui-color-palette` (`Contrast` class, reused client-side for this use case)
 - **UI module**: Chrome Extension only
 - **Related spec**: [Chrome Extension](../03-platform-bridges/chrome-extension.md), [Apply/simulate palette on a page](apply-simulate-palette.md) (a plausible one-click fix for a failing pair), [Palette](../01-domain-model/palette.md) §1 (the same `textContrast.wcag`/`textContrast.apca` computation this reapplies to arbitrary page colors instead of palette shades)
@@ -64,3 +64,5 @@ Checking whether a live website's actual foreground/background color pairs meet 
 | Date | Change |
 | --- | --- |
 | 2026-08-23 | Created as Draft, consolidated from the requester's description of auditing a live page's background/foreground contrast scores. No implementation exists yet. |
+
+| 2026-12-02 | Status → Accepted (was Draft), with the rest of the Chrome Extension; no implementation yet. |

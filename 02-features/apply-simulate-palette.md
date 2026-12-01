@@ -1,6 +1,6 @@
 # Feature — Apply/simulate a palette on a page (Chrome Extension)
 
-- **Status**: Draft
+- **Status**: Accepted — no implementation yet (Chrome Extension)
 - **Package(s) concerned**: proposed `chrome-ui-color-palette` (not implemented yet, see [Chrome Extension](../03-platform-bridges/chrome-extension.md)), `engine-ui-color-palette` (color-distance/nearest-match logic, reused client-side, not wired for this use case yet)
 - **UI module**: Chrome Extension only — no equivalent in the plugins or Web App
 - **Related spec**: [Chrome Extension](../03-platform-bridges/chrome-extension.md), [Contrast audit (extension)](contrast-audit-extension.md) (a natural follow-up: fix a failing pair by applying the nearest palette color), [Extract page colors](extract-page-colors.md) (a natural precursor: try applying the palette you just extracted from the same page)
@@ -70,3 +70,5 @@ Someone who already has a palette — built for accessibility reasons, brand tes
 | Date | Change |
 | --- | --- |
 | 2026-08-23 | Created as Draft, consolidated from the requester's description of applying a palette's nearest colors to a live page's hardcoded/property-based colors, with an explicit accessibility use case. No implementation exists yet. |
+
+| 2026-12-02 | Status → Accepted (was Draft), with the rest of the Chrome Extension; no implementation yet. |

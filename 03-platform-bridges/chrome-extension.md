@@ -1,6 +1,6 @@
 # Platform — Chrome Extension
 
-- **Status**: Draft — concept only, no implementation yet
+- **Status**: Accepted — concept only, no implementation yet
 - **Host repo**: not yet created — proposed `chrome-ui-color-palette`, following the `<surface>-ui-color-palette` naming convention in [`00-overview/architecture.md`](../00-overview/architecture.md)
 - **Related spec**: [Apply/simulate palette on a page](../02-features/apply-simulate-palette.md), [Contrast audit (extension)](../02-features/contrast-audit-extension.md), [Extract page colors](../02-features/extract-page-colors.md), [Web App](web-app.md) (editing hand-off target)
 
@@ -49,3 +49,5 @@ The scope is intentionally kept small — this is not where a palette gets built
 | Date | Change |
 | --- | --- |
 | 2026-08-23 | Created as Draft, consolidated from the requester's description of a narrow-scope Chrome extension (simulate/apply, contrast audit, page color extraction) that hands off to the Web App for editing. No implementation exists yet. |
+
+| 2026-12-02 | Status → Accepted (was Draft), confirmed by the product owner; no implementation yet. |

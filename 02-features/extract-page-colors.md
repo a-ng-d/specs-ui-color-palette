@@ -1,6 +1,6 @@
 # Feature — Extract colors from a page (Chrome Extension)
 
-- **Status**: Draft
+- **Status**: Accepted — no implementation yet (Chrome Extension)
 - **Package(s) concerned**: proposed `chrome-ui-color-palette` (not implemented yet), `engine-ui-color-palette` (`DominantColors` class, reused for this use case), `web-ui-color-palette` (hand-off target for full editing, via [Sharing links](sharing-links.md))
 - **UI module**: Chrome Extension only
 - **Related spec**: [Chrome Extension](../03-platform-bridges/chrome-extension.md), [Image extraction](image-extraction.md) (the existing feature that already runs the same engine class against an uploaded image), [Apply/simulate palette on a page](apply-simulate-palette.md) (the requester's "pourquoi pas l'appliquer" follow-up), [Sharing links](sharing-links.md) (hand-off mechanism to the Web App)
@@ -64,3 +64,5 @@ Someone likes a website's color scheme and wants to turn it into a reusable pale
 | Date | Change |
 | --- | --- |
 | 2026-08-23 | Created as Draft, consolidated from the requester's description of extracting a page's colors into a new palette, optionally applying it straight back. No implementation exists yet. |
+
+| 2026-12-02 | Status → Accepted (was Draft), with the rest of the Chrome Extension; no implementation yet. |

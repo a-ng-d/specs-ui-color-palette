@@ -1,6 +1,6 @@
 # Feature — Team spaces (Web App)
 
-- **Status**: Draft
+- **Status**: Accepted — no code yet
 - **Package(s) concerned**: `web-ui-color-palette` (not implemented yet), `api-ui-color-palette` (new team/seat data model and endpoints, not implemented yet)
 - **UI module**: Web App only, proposed `/team` surface
 - **Related spec**: [Web App](../03-platform-bridges/web-app.md), [Palette](../01-domain-model/palette.md) §6 (existing `org` visibility scope this may or may not be the real implementation of — see Open questions), [User context](../01-domain-model/user-context.md) (individual `PlanStatus` model, distinct from the seat model this introduces)
@@ -70,3 +70,5 @@ The Web App's account model today (per the requester's brief and the existing in
 | --- | --- |
 | 2026-08-23 | Created as Draft, consolidated from the requester's description of Team spaces with a seat-based billing model for the Web App. Flagged a significant open question: the relationship to Palette §6's pre-existing, never-built-on `org` visibility scope. No implementation exists yet. |
 | 2026-10-29 | Credits and Free/Pro references removed; confirmed by the product owner: seat-based billing, with workspace creation and invitations, is product behaviour and stays |
+
+| 2026-12-02 | Status → Accepted (was Draft), confirmed by the product owner; no code yet. |

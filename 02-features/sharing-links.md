@@ -36,6 +36,7 @@ Note: a `'blocked'` result is **not cached** as resolved (`manage.tsx` only reco
 - **Confirmed by the requester — the data-bearing link is deliberately non-confidential.** The [Palette](../01-domain-model/palette.md) §6 ownership/visibility model (`creator_id` comparison, `isShared` flag) applies **only to the id-only lookup path**. A data-bearing "Copy link" is, by design, a public link: anyone holding it can open it and add their own local copy, regardless of the palette's `isShared`/publication state or who created it. There is no "close"/restrict concept for this path — the requester's framing: a palette isn't something confidential, the link itself *is* the access control. This is a new **transport** for reaching a palette, not a new publish-visibility state — it deliberately sits outside that model rather than reusing it wholesale.
 - **Confirmed by the requester — the id is not created lazily for sharing.** Every palette gets its id at **creation time**, and that same id carries through to publication — generating a share link never mints a new hosted record; it just surfaces the id and data the palette already has.
 - **Confirmed — no compression, accepted as-is.** The data payload is plain `JSON.stringify`/`JSON.parse` of `{ base, themes, meta }`, percent-encoded by `URLSearchParams` like any other query value (verified against a real share link from the requester — the `%22`/`%7B` sequences are standard URL-encoding of literal JSON, not a compact/binary format). No compact/compressed serialization is implemented, and none is currently planned — URL-length risk for large palettes (many source colors/themes) is a known, accepted characteristic rather than an open problem.
+- **Local palette limit**: opening a data-bearing link creates a local palette, so it is subject to the free `LOCAL_PALETTES` limit, like `/start`. At the limit, nothing is created, a warning is shown and the app routes to `/palettes/local`. Added 2026-11-26 with the [palette embed](palette-embed.md); before that, data-bearing links bypassed the limit.
 
 ## Acceptance criteria
 
@@ -77,6 +78,7 @@ Note: a `'blocked'` result is **not cached** as resolved (`manage.tsx` only reco
 - [Palette](../01-domain-model/palette.md) §6 — the ownership/visibility model this reuses
 - [Team spaces](team-spaces.md) — whether a team-space palette can be shared this way is open (see Open questions there)
 - [Modals](modals.md) — the pre-existing Publication modal/flow, which this is an additional, lighter transport alongside, not a replacement for
+- [Palette embed](palette-embed.md) — the embed's "Create from this palette" CTA opens a `?data` link (fresh id, `ref=embed`)
 
 ## Open questions
 
@@ -95,6 +97,7 @@ _Ordered most recent to oldest._
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | Data-bearing links now respect the free `LOCAL_PALETTES` limit (see Rules); `ref=embed` links are tracked as `CREATE_PALETTE` with `source: 'EMBED'`. |
 | 2026-09-21 | Status changed from Draft to **Implemented** — every design open question is now answered and the mechanism is confirmed live; only a test-coverage gap remains (see Acceptance criteria), not a design gap. |
 | 2026-09-21 | Requester answered all five design Open questions from the same-day rewrite: data-bearing links are confirmed deliberately non-confidential/public (Palette §6 visibility only governs the id-only path), the id is assigned at palette creation (never minted lazily for sharing), link expiry/revocation and team-space scoping are both explicitly deferred/ruled out for now, no compression is planned (confirmed against a real share link), and the current minimal access-denied message is the intended v1 UX. Rules, Out of scope, Implementation notes, and Open questions updated accordingly. |
 | 2026-09-21 | Rewrote User flow, Rules, Acceptance criteria, and Implementation notes against the actual `web-ui-color-palette` implementation (`urlPalette.ts`, `shareLink.ts`, `createPaletteFromLink.ts`, `useSyncPaletteUrl.ts`, `manage.tsx`). Key corrections: no dedicated `/p/` route (uses `/manage?id=&data=`), embedded data is tried *before* the remote check rather than as a fallback after a block, no compression is implemented, and the address-bar URL is rewritten to id-only after a palette loads — resolving several previously-open questions and surfacing new ones (size cap, credits gating, hosted-record creation). |

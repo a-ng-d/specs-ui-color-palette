@@ -1,6 +1,6 @@
 # Feature — Structure (semantic layer editor)
 
-- **Status**: Draft — UI partially implemented (Structure mode with Taxonomy / Binding / Visualize, `$system` store, `UPDATE_SYSTEM_SCHEMA`/`UPDATE_SYSTEM_BINDINGS` web bridge); sync, cloud persistence and platform bridges still to build
+- **Status**: In progress — implementation started on branch `feat/add-structure-mode` (UI lib, not merged): Structure mode with Taxonomy / Binding / Visualize, `$system` store, `UPDATE_SYSTEM_SCHEMA`/`UPDATE_SYSTEM_BINDINGS` web bridge; sync, cloud persistence and platform bridges still to build
 - **Package(s) concerned**: `ui-ui-color-palette`, `engine-ui-color-palette` (`System` class — already implemented, see below), `api-ui-color-palette` (`/get-color-system` — already implemented; two new persistence columns are needed, see Implementation notes), local & cloud persistence (**not implemented — see Implementation notes**)
 - **UI module**: none yet — proposed `src/ui/modes/StructurePalette.tsx`, positioned as a 4th top-level mode alongside `EditPalette`/`InspectPalette`/`ExportPalette` (see `src/ui/subservices/OpenPalette.tsx`, `src/ui/modules/Actions.tsx`)
 - **Related spec**: [Structure AI](structure-ai.md) (v2 AI aids), [Color System (domain model)](../01-domain-model/color-system.md), [Color System (feature)](color-system.md), [Palette](../01-domain-model/palette.md) §6 (local/published lifecycle), [Actions](actions.md) (mode switcher), [Inspect](inspect.md), [Export](export.md)
@@ -167,3 +167,5 @@ Dynamic, non-translated content (for completeness, not because it needs keys): p
 | 2026-08-06 | Proposed a structural layout for the Visualize tab (two-column React Flow graph, semantic nodes → primitive nodes, theme-scoped edges, auto-laid-out) at the requester's request — a starting point for the eventual Figma design pass, not a final layout. Confirmed the primitive-rename trigger runs on every sync (idempotent). Retried the Figma annotations read now that the Desktop Bridge plugin is confirmed connected — still blocked, this time by an outdated plugin build missing the `GET_ANNOTATIONS` method; a plugin update is available but wasn't applied in this session. |
 | 2026-10-21 | Status updated to reflect the code: Structure mode, Taxonomy/Binding/Visualize, `$system` and the web bridge exist in `ui-ui-color-palette`. Out of scope clarified: the propose/refine flow is excluded from v1 only; v2 AI aids are specified in [Structure AI](structure-ai.md). Removed a duplicated Analytics bullet. |
 | 2026-10-29 | Plan, gating and credits content removed; plans live in the docs (free-and-pro) |
+
+| 2026-12-02 | Status → In progress (was Draft), confirmed by the product owner: implementation started on `feat/add-structure-mode`, not merged. |

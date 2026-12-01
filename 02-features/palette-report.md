@@ -27,7 +27,7 @@ In Claude, a generated palette could only be seen as an inline swatch table or a
 - **Global synthesis** reuses the audit scoring so a report and an audit agree: a shade passes WCAG when one text color reaches 4.5:1 and passes APCA when one reaches Lc 60; the global contrast score is the average of both pass rates. Verdict: Excellent ≥ 90 %, Good ≥ 75 %, Fair ≥ 50 %, Poor below. Source colors are listed and marked, never counted.
 - **Synthesis content**: verdict, global contrast score, WCAG AA rate, APCA Lc 60 rate, readability index (mean best readability at weight 400), shades reaching AAA, shades unusable for text (< 3:1 with both text colors), strongest and weakest color, mid-tones that pass WCAG but not APCA, safe text color per shade range, and recommendations when an audit provided them.
 - **APCA is guidance.** The document states that APCA is the method drafted for WCAG 3 and not a W3C standard.
-- **Self-contained.** No script, no external resource: the file opens offline, follows the system light/dark theme, and prints.
+- **Self-contained.** One HTML file with its own inline renderer and no external resource: it opens offline, follows the system light/dark theme, and prints.
 - **No minimum font size table.** The APCA font lookup table is © Myndex and is not embedded; the API's recommended usage carries that information.
 
 ## Acceptance criteria
@@ -39,7 +39,7 @@ In Claude, a generated palette could only be seen as an inline swatch table or a
 - [ ] Given the same palette, when it is audited and reported, then both give the same global contrast score.
 - [ ] Given a host with an artifact tool, when the report is generated, then it is published and a link is returned; otherwise a local file path is returned.
 - [ ] Given a palette whose rows were saved to a file by the host, when the report is generated, then the rows are read from that file and not copied into the conversation.
-- [ ] Given `python3` is missing, when the report is requested, then Claude says so and falls back to the inline preview.
+- [ ] Given no shell is available, when the report is requested, then Claude writes the HTML itself from the template blocks, unchanged.
 
 ## Out of scope
 
@@ -50,8 +50,8 @@ In Claude, a generated palette could only be seen as an inline swatch table or a
 
 ## Implementation notes
 
-- **Skill**: `ui-color-palette-report-palette` (source of truth in `skills-ui-color-palette`, mirrored in the plugin). Rendering is done by `scripts/render_report.py`, Python 3 standard library only, which also prints a JSON summary used for the recap.
-- **Data contract**: `{ palette: { name, description, colorSpace, preset, algorithmVersion }, themes: [{ name, paletteBackground, textColors: { light, dark } }], rows: <compact get_palette rows | path>, synthesis?: { headline, recommendations[] } }`.
+- **Skill**: `ui-color-palette-report-palette` (source of truth in `skills-ui-color-palette`, mirrored in the plugin). The page is assembled from `references/report-template.md` (head block + data JSON + tail block) and renders itself in the browser. The plugin cannot ship scripts (directory policy for non-verified organizations, see [Claude](../03-platform-bridges/claude.md)), so the renderer lives inside a Markdown file and runs only in the generated page. The first 1.0.9 commit used a bundled Python script and was refused for it.
+- **Data contract**: `{ palette: { name, description, colorSpace, preset, algorithmVersion }, themes: [{ name, paletteBackground, textColors: { light, dark } }], generatedAt, rows: <compact get_palette rows>, synthesis?: { headline, recommendations[] } }`.
 - **API / MCP**: reuses `get_palette` with `compact: true`. No new endpoint or tool.
 - **Platforms**: Claude only. Design tools keep their contrast report.
 - **Analytics**: none (the Claude plugin has no analytics).
@@ -71,3 +71,4 @@ English only, like the rest of the Claude plugin. No Tolgee keys.
 | Date | Change |
 | ---- | ------ |
 | 2026-11-16 | Created with the Claude plugin 1.0.9 |
+| 2026-11-16 | Renderer moved from a Python script to a Markdown-held HTML template (1.0.9 follow-up commit, directory policy) |

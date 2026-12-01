@@ -1,6 +1,6 @@
 # Feature — Usage-based credits (metering)
 
-- **Status**: In progress
+- **Status**: Implemented — shipped in UI lib v3.9.2 (2026-11-12), used by the web app 5.3.7. The acceptance criteria's worked examples still use the first pricing and must be refreshed; two open questions remain (AI rate vs. durable actions, public docs)
 - **Package(s) concerned**: `ui-ui-color-palette` (config, metering utility, gating, display, renewal); per-platform host repos (`figma-`, `penpot-`, `sketch-`, `framer-ui-color-palette`) for the canvas-side actions that must report what they actually did (sync, documentation, apply to selection)
 - **Related spec**: [Structure AI](structure-ai.md) (first consumer: Mistral tokens), [Apply to selection](apply-to-selection.md), [Actions](actions.md) (sync and documentation actions), [User context](../01-domain-model/user-context.md) (credits fields)
 
@@ -192,3 +192,5 @@ Keys pending review (keep / rename / drop) before creation in Tolgee.
 | 2026-11-05 | AI color generation raised ×10: 1 credit per **40** weighted tokens (input ×1, output ×4), ≈ 40–50 cdts per generation instead of ≈ 4–5. Pro offers list "Unlimited credits" in every locale; estimates are hidden for Pro users. |
 | 2026-11-05 | Document price now depends on its type: simple palette 4, detailed palette 6 (×1.5), color sheet 8 (×2) cdts per color × mode; updates and view switches use the rate of the regenerated type. The canvas still reports `{ color }` only — the UI resolves the meter from the view recorded at click. Plan panel rule lines moved to `plan.credits.meters.<MeterKey>` (old `plan.credits.fees.*` removed from every locale) to stop stale remote/translated strings using `{fee}` from rendering "invalid". |
 | 2026-11-05 | Sync rates raised: **2 cdts per style**, **4 per variable × mode**, **4 per token** (≈240 cdts for a first styles sync, ≈480 for variables, on 6 colors × 10 shades × 2 modes). Tolgee: new `credits.*` and `plan.credits.meters.*` keys created, every `plan.credits.fees.*` key tagged `Deprecated`. The UI web harness now reports mock usage (first-run counts) so credits can be exercised in the browser. |
+
+| 2026-12-02 | Status → Implemented: the metering work (PR #12, merged 2026-11-05) ships in UI lib v3.9.2 / v3.9.3 and the web app 5.3.7. Worked examples and criteria still reflect the first pricing. |

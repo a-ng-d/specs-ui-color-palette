@@ -1,6 +1,6 @@
 # Feature — Color System (semantic layer)
 
-- **Status**: Draft — engine/API/MCP available today; the design-tool UI is now named and scoped as its own spec, see [Structure](structure.md)
+- **Status**: Implemented — engine, API and MCP (and the Claude guided flow), confirmed by the product owner 2026-12-02. The design-tool UI is tracked separately in [Structure](structure.md)
 - **Package(s) concerned**: `engine-ui-color-palette` (resolution logic), `api-ui-color-palette` / `mcp-ui-color-palette` (exposure), `claude-ui-color-palette` (guided workflow), `ui-ui-color-palette` (not implemented yet)
 - **Related spec**: [Color System (domain model)](../01-domain-model/color-system.md), [Platform bridges](../03-platform-bridges/bridge-actions.md) (how primitives sync today — the plugins don't sync the semantic layer yet; through Claude and MCP, it is already created as variables on Figma and as tokens on Penpot)
 
@@ -89,3 +89,5 @@ See [`../01-domain-model/color-system.md`](../01-domain-model/color-system.md) f
 | 2026-08-05 | Resolved the remaining three open questions: broken-reference behavior (silently nulled at API/engine level, warning-tagged in the design-tool UI, expected to be fixed via MCP-driven tooling for cloud palettes); hand-editing confirmed for v1 with an adjacent-shade suggestion as a future enhancement (superseding the orchestrator-guided-flow framing in User flow); per-platform semantic sync confirmed as real aliasing on Figma/Penpot vs. structure-only (no binding at all) on Sketch/Framer. No open questions remain in this spec. |
 | 2026-10-29 | Plan, gating and credits content removed; plans live in the docs (free-and-pro) |
 | 2026-11-04 | Confirmed by the product owner: the plugins don't sync the semantic layer yet, but Claude via MCP already creates it as variables (Figma) and tokens (Penpot) |
+
+| 2026-12-02 | Status → Implemented (was Draft), confirmed by the product owner: the semantic layer is live in the engine, API and MCP; its design-tool UI is [Structure](structure.md). |

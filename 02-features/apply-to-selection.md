@@ -1,6 +1,6 @@
 # Feature — Apply to selection (quick palette simulation)
 
-- **Status**: Draft
+- **Status**: Implemented — confirmed by the product owner 2026-12-02 (palette simulation on the selection, `SIMULATE_PALETTE`)
 - **Package(s) concerned**: `ui-ui-color-palette` (not implemented yet — new dropdown entry), per-platform host repos (`figma-ui-color-palette`, `penpot-ui-color-palette`, `sketch-ui-color-palette`, `framer-ui-color-palette`) for the actual canvas color-scan/replace/revert mechanics (not implemented yet, no shared bridge exists for this)
 - **UI module**: none yet — proposed as a new entry in Edit mode's existing document/sync dropdown (`src/ui/modules/Actions.tsx`)
 - **Related spec**: [Actions](actions.md) (the top-bar dropdown this plugs into), [Color System (feature)](color-system.md) (the separate, more technical semantic/template-based simulation this is explicitly kept independent from), [Preview](preview.md) (shade grid / theme switcher this dropdown lives beside)
@@ -99,3 +99,5 @@ Confirmed via the Tolgee MCP — project `UI Color Palette・Plugins` (id `2`). 
 | 2026-08-06 | Resolved all six open questions: the dropdown is the existing "Synchronize…" menu (`actions.sync`) renamed to "Apply to document…" with a new first entry, not a new menu; reversibility is native undo only, no dedicated revert action; matches the active theme only; traversal is every object in the selection at any depth, every solid/gradient fill or border, no exceptions (gradient stops matched individually); confirmed Pro-gated. Searched Tolgee directly: no existing key for "Apply to selection" (new key needed) or "Apply to document" (reuses `actions.sync`, value updated); the three existing sync-entry keys are unaffected. Remaining open point: whether this also consumes credits in addition to being Pro-gated. |
 | 2026-08-06 | Confirmed no credit consumption — plan-gating (Pro) only. Confirmed the trial/upgrade prompt reuses the app's shared generic `proPlan.trial.*` modal, no per-feature copy needed. No open questions remain in this spec. |
 | 2026-10-29 | Plan, gating and credits content removed; plans live in the docs (free-and-pro) |
+
+| 2026-12-02 | Status → Implemented (was Draft), confirmed by the product owner. |
