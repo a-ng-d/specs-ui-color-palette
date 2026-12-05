@@ -12,13 +12,13 @@ Scale editing has real internal inconsistencies that were never resolved: two di
 ## User flow
 
 1. The user picks a preset from 21 built-in options — 3 custom starting points (1–10, 10–100, 100–1000) and 18 named presets — the scale recomputes from that preset's stops/bounds/easing. Presets from an outdated version of a design system stay in their family's submenu, listed after the current ones under a **Deprecated** title (see Rules).
-2. The user edits the scale in one of two mutually exclusive views, toggled by a single switch, both operating on the exact same underlying scale:
-   - **Raw editing** — direct stop/lightness/hue/chroma editing.
-   - **Contrast-ratio editing** — set a target WCAG contrast ratio per stop instead, and the underlying lightness is solved for it.
+2. The user edits the scale in two sections shown one under the other in the Scale panel, always visible (no switch), both operating on the exact same underlying scale:
+   - **Lightness** (raw editing) — direct stop/lightness/hue/chroma editing.
+   - **Contrast ratio** (contrast-ratio editing), under it — set a target WCAG contrast ratio per stop against the light foreground (one slider) or the dark foreground (another slider), and the underlying lightness is solved for it. An edit in one section moves the knobs of the other.
 3. With a custom preset active, the user can add/remove stops (up to a 24-stop ceiling).
 4. The user can reverse all stop values around the scale's midpoint, or reset the scale back to the active preset's defaults.
 5. Two independent sliders (hue, chroma) apply a global offset to the whole scale.
-6. A separate easing control (curve × velocity), outside both editing views, shapes the distribution of the scale.
+6. A separate easing control (curve × velocity), outside both editing sections, shapes the distribution of the scale.
 7. A keyboard-shortcuts panel is available as a reference — it's purely informational, listing interactions implemented by the underlying slider components.
 
 ## Rules
@@ -31,16 +31,17 @@ Scale editing has real internal inconsistencies that were never resolved: two di
   - The status is copied into the palette with the rest of the preset object when the preset is picked. A palette that picked a deprecated preset before it was marked does not carry the status until the preset is picked again; the menu does not depend on it, as it reads the status from the preset list.
 - Custom stops: a hardcoded ceiling of 24 stops exists. This ceiling is a technical limit tied to how much data each host platform can currently persist per palette; it's expected to be revisited if platforms allow storing more data.
 - Adding a stop derives its new position from the existing stops; confirmed to stay correct after repeated add/remove cycles on unevenly spaced stops.
-- **Reset** behaves differently depending on which view triggered it: raw-editing reset restores stops, chroma, and hue to the preset's defaults; contrast-ratio reset only restores chroma. Neither reapplies the preset's original easing curve — both silently fall back to linear.
+- **Reset** behaves differently depending on which section triggered it: raw-editing reset restores stops, chroma, and hue to the preset's defaults; contrast-ratio reset only restores chroma. Neither reapplies the preset's original easing curve — both silently fall back to linear.
 - Hue and chroma shifts are **global offsets applied to the whole scale**, not per-stop.
 - In contrast-ratio mode, editing a ratio caps how far a single edit can move a stop's lightness relative to its previous value (a minimum jump of 5%, or 10% of the previous lightness, whichever is larger), to avoid a jarring jump from one ratio edit.
+- **How close a target is met depends on the color space**: in HSLuv, whose lightness is L\*, the shade lands on or next to the typed ratio (Tailwind preset, `#2563EB`, 5.5 on stop 600 → 5.55:1 against white); in OKLCH, the default, it can land far from it (same case → 8.15:1). Observed in the web app on 2026-12-05; the cause (the lightness cap above, or the solver's lightness model) is not established.
 - If an edit breaks the stops' monotonic order, the scale is partially re-sorted — mostly interpolated back into order, but still favoring the value the user just typed.
 
 ## Acceptance criteria
 
 - [ ] Given a custom preset with fewer than 24 stops, when the user adds a stop, then the addition succeeds up to the 24-stop ceiling.
-- [ ] Given the scale is in raw-editing view, when the user resets, then stops, chroma, and hue all return to the active preset's defaults.
-- [ ] Given the scale is in contrast-ratio view, when the user resets, then behavior matches raw-editing reset (stops, chroma, and hue all return to defaults). *(currently only chroma resets in this view — confirmed divergence, fix pending)*
+- [ ] Given a reset from the Lightness section, when it runs, then stops, chroma, and hue all return to the active preset's defaults.
+- [ ] Given a reset from the Contrast ratio section, when it runs, then behavior matches the Lightness reset (stops, chroma, and hue all return to defaults). *(currently only chroma resets in this view — confirmed divergence, fix pending)*
 - [ ] Given any reset, when it completes, then the preset's original easing curve is reapplied rather than silently falling back to linear. *(currently not the case — confirmed gap, fix pending)*
 - [ ] Given the user reverses the stops, when the action is tracked, then the analytics event correctly identifies "reverse" as the triggering action. *(currently the message never records which action triggered it — confirmed gap)*
 - [ ] Given the user shifts hue or chroma, when the action completes, then it is tracked in analytics the same way preset/stop/reset changes are. *(currently not tracked at all — confirmed gap)*
@@ -90,3 +91,4 @@ Reuses the engine's `PresetConfiguration`, `ScaleConfiguration` (stop → lightn
 | 2026-10-29 | Plan, gating and credits content removed; plans live in the docs (free-and-pro); preset count fixed to 19 (3 custom + 16 named) |
 | 2026-11-04 | Spectrum presets documented against Adobe's current scale; label bug of `Spectrum Neutral` recorded |
 | 2026-11-05 | Decided by the product owner and implemented (POR-679): Spectrum 2 and Spectrum 2 Neutral added next to the existing presets, renamed Spectrum 1; `Spectrum Neutral` label fixed to 50-900. New deprecated-preset status (`isDeprecated`), shown in each family's submenu under a "Deprecated" title; Material Design and Spectrum 1 marked deprecated. Preset count now 21 (3 custom + 18 named) |
+| 2026-12-05 | Corrected to the app: Lightness and Contrast ratio are two sections shown one under the other, not two views behind a switch; how close a contrast target is met depends on the color space (met in HSLuv, off in OKLCH) |
