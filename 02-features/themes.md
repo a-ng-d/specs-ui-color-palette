@@ -22,6 +22,7 @@ Themes are the mechanism behind the "active theme" concept referenced across Sca
 
 - Exactly one theme is "active" (`isEnabled: true`) at any time; adding, removing, or reordering re-derives which theme is active.
 - Whichever theme is active drives three palette-wide values read by other modules: `scale`, `visionSimulationMode`, and `textColorsTheme` — this is the actual mechanism behind "applies to the active theme only" as documented in Preview and Settings.
+- The simulation follows Machado, Oliveira & Fernandes (2009), applied in linear sRGB: severity 1.0 for Protanopia, Deuteranopia and Tritanopia, 0.6 for Protanomaly, Deuteranomaly and Tritanomaly; Achromatopsia is the relative luminance, Achromatomaly 60% of it. It applies to every shade and to the contrast scores computed on them (engine `src/modules/color/color.ts`).
 - Vision-simulation mode is editable from **two separate places**: this module's per-theme "more parameters" panel (explicitly targets one theme by id, active or not), and a second, independent control in Settings' `ColorSettings.tsx` (implicitly targets whichever theme is active). Both dispatch through different message paths for what is ultimately the same field. *(confirmed duplication — see Acceptance criteria)*
 - Adding a theme is implemented twice — once inline in this module's own handler (`ADD_THEME`), once as a standalone method invoked from a dropdown elsewhere (`ADD_THEME_FROM_DROPDOWN`) — both do the exact same thing but are tracked as two different analytics features. *(confirmed duplication — see Acceptance criteria)*
 - Name is capped at 24 characters; a duplicate name gets " 2" appended once, same single-collision behavior as Colors.
@@ -68,3 +69,4 @@ Reuses the engine's `ThemeConfiguration`, `PresetConfiguration`, `ScaleConfigura
 | --- | --- |
 | 2026-08-04 | Created — as-is consolidation from reading `Themes.tsx`, resolving the "active theme" mechanism referenced across Scale/Preview/Settings |
 | 2026-10-29 | Plan, gating and credits content removed; plans live in the docs (free-and-pro) |
+| 2026-12-14 | Simulation model stated: Machado et al. 2009 in linear sRGB, replacing fixed gamma-RGB matrices that turned greens gray-blue or purple (engine branch `fix/vision-simulation-machado`) |
