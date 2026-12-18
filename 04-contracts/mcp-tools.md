@@ -37,9 +37,9 @@ Cloudflare Worker (`McpAgent` + Durable Objects, Cloudflare Agents SDK). Streama
 
 Auth: OAuth 2.1, discovered via `/.well-known/oauth-protected-resource` (RFC 9728) and `/.well-known/oauth-authorization-server`, Bearer token automatically injected by the MCP client. Since MCP 1.2.5, calling a `Yes` tool without a token returns HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="…"`, which prompts the client to sign the user in; every other request works anonymously.
 
-## ⚠️ Drift observed vs. the README
+## Removed: `preview_palette`
 
-The `claude-ui-color-palette` plugin also exposes a **`preview_palette`** tool (visual palette preview), used by the `ui-color-palette-scale-palette` skill. This tool **does not appear** in the `mcp-ui-color-palette/README.md` table as of 2026-07-27. To verify: outdated README, or a tool recently added server-side without a doc update. To fix one way or the other before relying on it for new development.
+`preview_palette` was removed in MCP 1.2.7 (2026-12-18). It returned a markdown image whose URL carried the palette data (`/v1/preview?data=…`), so the chat client sent that data to an external server when rendering it, a pattern the Claude directory only allows after manual review. In Claude, previews are the [readability report](../02-features/palette-report.md), inline swatches, or a swatch board drawn in the connected design tool. The `GET /v1/preview` endpoint is unchanged.
 
 ## Client configuration
 

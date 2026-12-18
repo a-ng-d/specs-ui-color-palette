@@ -1,6 +1,6 @@
 # Platform — Claude
 
-- **Status**: Implemented (plugin 1.0.9)
+- **Status**: Implemented (plugin 1.0.11)
 - **Host repo**: `claude-ui-color-palette` (Claude Code plugin), skills mirrored from `skills-ui-color-palette`
 - **Related spec**: [Architecture](../00-overview/architecture.md) §3 (the MCP path), [MCP tools](../04-contracts/mcp-tools.md), [Palette readability report](../02-features/palette-report.md)
 
@@ -15,7 +15,6 @@ Bring the palette workflow into Claude: generate, audit, document, export and pu
 - **Different — output surfaces**: what the plugins show in their panel, Claude produces as conversation output or files:
   - inline swatches (markdown, or ANSI in a terminal)
   - the [readability report](../02-features/palette-report.md), the default way to see a palette
-  - the `preview_palette` image, a last-resort preview
   - code files (`generate_code`) and design-tool pushes through the Figma, Penpot, Sketch and Framer MCP servers
 - **Different — storage**: no document storage. The palette lives in the conversation's session slots (`PaletteData`, `SourceColors`, `SystemConfiguration`…) and on the platform once published.
 
