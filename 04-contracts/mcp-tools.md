@@ -1,7 +1,7 @@
 # Contract — MCP server (`mcp-ui-color-palette`)
 
 - **Status**: Implemented
-- **Last updated**: 2026-07-27
+- **Last updated**: 2026-12-18
 - **Source**: `mcp-ui-color-palette/README.md` + inventory of tools actually exposed to the `claude-ui-color-palette` plugin
 
 Cloudflare Worker (`McpAgent` + Durable Objects, Cloudflare Agents SDK). Streamable HTTP transport at `/mcp`. Thin proxy to `api-ui-color-palette` — automatically prefixes calls with `/v1`.
@@ -15,7 +15,8 @@ Cloudflare Worker (`McpAgent` + Durable Objects, Cloudflare Agents SDK). Streama
 | `create_color_harmony` | `POST /v1/create-color-harmony` | No |
 | `extract_dominant_colors` | `POST /v1/extract-dominant-colors` | No |
 | `generate_code` | `POST /v1/generate-code` | No |
-| `generate_colors_from_prompt` | `POST /v1/generate-colors-from-prompts` | No |
+
+`generate_colors_from_prompt` was removed in MCP 1.2.6 (2026-12-18): it forwarded the prompt to Mistral AI, a third-party model that the Claude directory only allows after manual review. In Claude, the `generate-source-colors` skill has the model propose the source colors itself. The `POST /v1/generate-colors-from-prompts` endpoint is unchanged.
 
 ### `generate_code` — input
 
@@ -34,7 +35,7 @@ Cloudflare Worker (`McpAgent` + Durable Objects, Cloudflare Agents SDK). Streama
 | `update_published_palette` | Yes | `POST /v1/update-published-palette/:id` |
 | `unpublish_palette` | Yes | `DELETE /v1/unpublish-palette/:id` |
 
-Auth: OAuth 2.1, discovered via `/.well-known/oauth-authorization-server`, Bearer token automatically injected by the MCP client.
+Auth: OAuth 2.1, discovered via `/.well-known/oauth-protected-resource` (RFC 9728) and `/.well-known/oauth-authorization-server`, Bearer token automatically injected by the MCP client. Since MCP 1.2.5, calling a `Yes` tool without a token returns HTTP `401` with `WWW-Authenticate: Bearer resource_metadata="…"`, which prompts the client to sign the user in; every other request works anonymously.
 
 ## ⚠️ Drift observed vs. the README
 
