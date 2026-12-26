@@ -32,7 +32,7 @@ This spec generalizes it into one reusable metering model. Other workstreams can
 
 ### Allowance
 
-- **500 credits per month**, renewed every month (today's code renews 500 every 7 days — to change, see Implementation notes).
+- **100 credits per month**, renewed every month. The allowance is sized so a free user can run one full sync of the default palette (5 colors × 6 shades = 30 items × 3 cdts = 90 cdts) and then hits the limit.
 - The allowance is meant to **encourage trying everything**: AI, simulation and exploration stay affordable, while the actions that produce a durable, one-shot output in the user's file — **sync with the local library** and **documentation** — cost more per color.
 
 ### Metering model
@@ -103,7 +103,7 @@ Meters for canvas actions need the **platform bridge to report counts** back to 
 ### Calibration
 
 - Every metered run tracks its measured units and charged credits (analytics), **including while credits are disabled**, so rates can be checked against real distributions.
-- Rates are checked against the monthly allowance: a month of exploration (a few palettes, some AI, simulations, a couple of syncs and documents) should fit in 500 credits; heavy production use should lead to Pro.
+- Rates are checked against the monthly allowance: a month of exploration (a few palettes, some AI, simulations, a couple of syncs and documents) should fit in 100 credits; heavy production use should lead to Pro.
 
 ### Display
 
@@ -193,4 +193,4 @@ Keys pending review (keep / rename / drop) before creation in Tolgee.
 | 2026-11-05 | Document price now depends on its type: simple palette 4, detailed palette 6 (×1.5), color sheet 8 (×2) cdts per color × mode; updates and view switches use the rate of the regenerated type. The canvas still reports `{ color }` only — the UI resolves the meter from the view recorded at click. Plan panel rule lines moved to `plan.credits.meters.<MeterKey>` (old `plan.credits.fees.*` removed from every locale) to stop stale remote/translated strings using `{fee}` from rendering "invalid". |
 | 2026-11-05 | Sync rates raised: **2 cdts per style**, **4 per variable × mode**, **4 per token** (≈240 cdts for a first styles sync, ≈480 for variables, on 6 colors × 10 shades × 2 modes). Tolgee: new `credits.*` and `plan.credits.meters.*` keys created, every `plan.credits.fees.*` key tagged `Deprecated`. The UI web harness now reports mock usage (first-run counts) so credits can be exercised in the browser. |
 
-| 2026-12-02 | Status → Implemented: the metering work (PR #12, merged 2026-11-05) ships in UI lib v3.9.2 / v3.9.3 and the web app 5.3.7. Worked examples and criteria still reflect the first pricing. |
+| 2026-12-02 | Status → Implemented: the metering work (PR #12, merged 2026-11-05) ships in UI lib v3.9.2 / v3.9.3 and the web app 5.3.7. Worked examples and criteria still reflect the first pricing. || 2026-12-26 | Rebalancing for 5.3.8 (year-end offer, push free users to Pro sooner): allowance cut to **100 credits per month**; sync unified at **3 cdts per style, per variable × mode and per token** (a first sync of the default 5 colors × 6 shades palette costs 90 cdts and fits in the allowance); **HEX copy from the preview now metered at 2 cdts per copy** (new meter `previewHexCopy`, charged in the UI, blocked when out of credits); `creditsVersion` bumped to `2026.12` so every free user is reset to 100 at next launch. Applied to Figma, Penpot, Sketch, Framer, Web and the transverse UI (stage). Remote tuning of these values without a release is planned separately. |
